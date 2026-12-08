@@ -1,0 +1,35 @@
+from ex1.factories_ex1 import TransformCreatureFactory, HealingCreatureFactory
+
+
+if __name__ == "__main__":
+    print("Testing creature with healing capability")
+    # healing fatory methods
+    heling_factory = HealingCreatureFactory()
+    base_healing = heling_factory.create_base()
+    evolved_heal = heling_factory.create_evolved()
+    # Transform factory methods
+    transform_factory = TransformCreatureFactory()
+    base_transform = transform_factory.create_base()
+    evolved_transform = transform_factory.create_evolved()
+    print(" base:")
+    print(base_healing.describe())
+    print(base_healing.attack())
+    print(base_healing.heal())
+    print(" evolved:")
+    print(evolved_heal.describe())
+    print(evolved_heal.attack())
+    print(evolved_heal.heal())
+    print("")
+    print("Testing creature with transform capability")
+    print(" base:")
+    print(base_transform.describe())
+    print(base_transform.attack())
+    print(base_transform.transform())
+    print(base_transform.attack())
+    print(base_transform.revert())
+    print(" evolve:")
+    print(evolved_transform.describe())
+    print(evolved_transform.attack())
+    print(evolved_transform.transform())
+    print(evolved_transform.attack())
+    print(evolved_transform.revert())
