@@ -1,0 +1,12 @@
+# Python cache and Bytecode
+__pycache__/
+*.pyc
+
+# Tooling caches
+.mypy_cache/
+
+# Virtual Enviroments(venv)
+matrix_env/
+venv/
+.venv/
+env
