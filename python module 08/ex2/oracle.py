@@ -4,7 +4,7 @@ from typing import Optional
 
 # Attempt to import dotenv gracefully
 try:
-    from dotenv import load_dotenv
+    from dotenv import load_dotenv, find_dotenv  # type: ignore
     DOTENV_AVAILABLE = True
 except ImportError:
     DOTENV_AVAILABLE = False
@@ -16,7 +16,9 @@ def load_enviroment() -> bool:
     from a .env file if available"""
 
     if DOTENV_AVAILABLE:
-        return load_dotenv()
+        env_file = find_dotenv()
+        if env_file:
+            return load_dotenv(env_file)
     return False
 
 
@@ -69,7 +71,7 @@ def display_oracle_status(config: dict[str, Optional[str]]) -> None:
     if zion_url:
         print(f"Zion Network: Online ({zion_url})")
     else:
-        print("Zion Netwoek: WARNING - Endpoint offline")
+        print("Zion Network: WARNING - Endpoint offline")
 
 
 def perfom_security_check(dotenv_loaded: bool) -> None:
@@ -87,7 +89,7 @@ def perfom_security_check(dotenv_loaded: bool) -> None:
               "(using default enviroment values)")
 
     print("[OK] Production overrides available")
-    print("The Oracle sees all configuration.")
+    print("The Oracle sees all configurations.")
 
 
 def main() -> None:
