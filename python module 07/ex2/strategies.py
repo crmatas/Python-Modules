@@ -5,7 +5,7 @@ from .exceptions import InvalidStrategyError
 
 
 class BattleStrategy(ABC):
-    def __init__(self):
+    def __init__(self) -> None:
         self = self
 
     @abstractmethod

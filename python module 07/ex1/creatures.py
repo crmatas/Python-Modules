@@ -1,5 +1,5 @@
 from .capability import HealCapability, TransformCapability
-from ex0.creatures import Creature
+from ex0 import Creature
 
 
 class Sproutling(HealCapability, Creature):
