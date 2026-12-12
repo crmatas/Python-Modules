@@ -18,7 +18,7 @@ def load_enviroment() -> bool:
     if DOTENV_AVAILABLE:
         env_file = find_dotenv()
         if env_file:
-            return load_dotenv(env_file)
+            return bool(load_dotenv(env_file))
     return False
 
 
