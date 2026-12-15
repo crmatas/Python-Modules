@@ -26,7 +26,7 @@ class AlienContact(BaseModel):
     is_verified: bool = Field(default=False)
 
     @model_validator(mode="after")
-    def validate_contact_rules(self) -> AlienContact:
+    def validate_contact_rules(self) -> "AlienContact":
         # 1. Contact ID must start with "AC" (Alien Contact).
         if not self.contact_id.startswith("AC"):
             raise ValueError("Contact ID must start with 'AC'")
@@ -54,17 +54,17 @@ def main() -> None:
     print("Alien Contact Log Validation")
     print("=" * 40)
     try:
-        valid_contact = AlienContact(
-            contact_id="AC_2024_001",
-            timestamp="2024-03-15T22:00:00",
-            contact_type="radio",
-            location="Area 51, Nevada",
-            signal_strength=8.6,
-            duration_minutes=45,
-            witness_count=5,
-            message_received="Greetings from Zeta Raticuli",
-            is_verified=True,
-        )
+        valid_contact = AlienContact.model_validate({
+            "contact_id": "AC_2024_001",
+            "timestamp": "2024-03-15T22:00:00",
+            "contact_type": "radio",
+            "location": "Area 51, Nevada",
+            "signal_strength": 8.6,
+            "duration_minutes": 45,
+            "witness_count": 5,
+            "message_received": "Greetings from Zeta Raticuli",
+            "is_verified": True,
+        })
         print("Valid contact report:")
         print(f"ID: {valid_contact.contact_id}")
         print(f"Type: {valid_contact.contact_type}")
@@ -82,17 +82,17 @@ def main() -> None:
     print("=" * 40)
     print("Expected validation error:")
     try:
-        AlienContact(
-            contact_id="AC_2024_001",
-            timestamp="2024-03-15T22:00:00",
-            contact_type="telepathic",
-            location="Area 51, Nevada",
-            signal_strength=8.6,
-            duration_minutes=45,
-            witness_count=1,
-            message_received="Greetings from Zeta Raticuli",
-            is_verified=True,
-        )
+        AlienContact.model_validate({
+            "contact_id": "AC_2024_001",
+            "timestamp": "2024-03-15T22:00:00",
+            "contact_type": "telepathic",
+            "location": "Area 51, Nevada",
+            "signal_strength": 8.6,
+            "duration_minutes": 45,
+            "witness_count": 1,
+            "message_received": "Greetings from Zeta Raticuli",
+            "is_verified": True,
+        })
     except ValidationError as e:
         for error in e.errors():
             print(error["msg"])

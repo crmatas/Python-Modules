@@ -17,15 +17,15 @@ def main() -> None:
     print("Space Station Data Validation")
     print("=" * 40)
     try:
-        Valid_station = SpaceStation(
-            station_id="ISS001",
-            name="International Space Station",
-            crew_size=6,
-            power_level=85.5,
-            oxygen_level=92.3,
-            last_maintenance="2024-03-15T10:30:00",
-            is_operational=True,
-        )
+        Valid_station = SpaceStation.model_validate({
+            "station_id": "ISS001",
+            "name": "International Space Station",
+            "crew_size": 6,
+            "power_level": 85.5,
+            "oxygen_level": 92.3,
+            "last_maintenance": "2024-03-15T10:30:00",
+            "is_operational": True,
+        })
         print("Valid Station Created:")
         print(f"ID: {Valid_station.station_id}")
         print(f"Name: {Valid_station.name}")
@@ -41,15 +41,15 @@ def main() -> None:
     print("=" * 40)
     print("Expected validation error:")
     try:
-        Valid_station = SpaceStation(
-            station_id="ISS001",
-            name="International Space Station",
-            crew_size=25,  # breaks restriction of lenght=20
-            power_level=85.5,
-            oxygen_level=92.3,
-            last_maintenance="2024-03-15T10:30:00",
-            is_operational=True,
-        )
+        Valid_station = SpaceStation.model_validate({
+            "station_id": "ISS001",
+            "name": "International Space Station",
+            "crew_size": 25,  # breaks restriction of lenght=20
+            "power_level": 85.5,
+            "oxygen_level": 92.3,
+            "last_maintenance": "2024-03-15T10:30:00",
+            "is_operational": True,
+        })
     except ValidationError:
         print("Input should be less than or equal to 20")
 

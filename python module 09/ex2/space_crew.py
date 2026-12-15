@@ -110,15 +110,15 @@ def main() -> None:
             ),
         ]
 
-        valid_mission = SpaceMission(
-            mission_id="M2024_MARS",
-            mission_name="Mars Colony Establishment",
-            destination="Mars",
-            launch_date="2024-09-01T08:00:00",
-            duration_days=900,
-            crew=valid_crew,
-            budget_millions=2500.0,
-        )
+        valid_mission = SpaceMission.model_validate({
+            "mission_id": "M2024_MARS",
+            "mission_name": "Mars Colony Establishment",
+            "destination": "Mars",
+            "launch_date": "2024-09-01T08:00:00",
+            "duration_days": 900,
+            "crew": valid_crew,
+            "budget_millions": 2500.0,
+        })
 
         print("Valid mission created:")
         print(f"Mission: {valid_mission.mission_name}")
