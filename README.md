@@ -1,6 +1,6 @@
 # Python Modules
 
-This repository contains standalone exercises from Python modules 0 to 8. Each
+This repository contains standalone exercises from Python modules 0 to 9. Each
 exercise is a small program or set of related classes; the repository is not a
 single application.
 
@@ -17,6 +17,7 @@ single application.
 | `python module 06` | Object-oriented alchemy exercises: elements, potions, transmutation, and distillation. |
 | `python module 07` | Creature factories, capabilities, battle strategies, exceptions, and tournament simulations. |
 | `python module 08` | Virtual-environment checks, data loading and visualization, and environment-based configuration. |
+| `python module 09` | Pydantic data validation for space stations, alien contacts, and crew missions. |
 
 ## Running exercises
 
@@ -28,6 +29,7 @@ python3 "python module 0/main.py"
 python3 "python module 01/ex0/ft_garden_intro.py"
 python3 "python module 07/tournament.py"
 python3 "python module 08/ex0/construct.py"
+python3 "python module 09/ex0/space_station.py"
 ```
 
 Some exercises prompt for input. Most can be run directly and do not require
@@ -64,3 +66,20 @@ python oracle.py
 
 Keep personal values in `.env`; do not commit that file. The `.env.example`
 file is provided as a template.
+
+## Module 09 dependencies
+
+Module 09 uses Pydantic for data validation. Create an isolated environment and
+install the module requirements before running the exercises:
+
+```bash
+cd "python module 09"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python ex0/space_station.py
+python ex1/alien_contact.py
+python ex2/space_crew.py
+```
+
+On Windows, activate the environment with `.venv\Scripts\activate` instead.
